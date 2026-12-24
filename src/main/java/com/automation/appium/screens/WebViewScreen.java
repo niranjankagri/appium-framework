@@ -4,6 +4,8 @@ import java.util.Set;
 
 import org.openqa.selenium.By;
 
+import io.appium.java_client.AppiumBy;
+
 /**
  * A native form that opens a web page inside the app (a WebView). Such hybrid
  * screens give Appium a second context, WEBVIEW_..., next to NATIVE_APP.
@@ -12,7 +14,9 @@ public class WebViewScreen extends BaseScreen {
 
 	private static final By URL = id("urlET");
 	private static final By GO = id("goBtn");
-	private static final By WEB_VIEW = id("webView");
+	// By class, not by id: Android reports the id "webView" only until the page has loaded, then the
+	// page's own elements replace it. A fast page would be missed; the class is there in both states.
+	private static final By WEB_VIEW = AppiumBy.className("android.webkit.WebView");
 
 	/**
 	 * Waits for the URL field.
